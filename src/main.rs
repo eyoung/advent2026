@@ -2,6 +2,7 @@ use std::io::{self, Read};
 
 mod day1;
 mod day2;
+mod day3;
 
 fn main() {
     let mut input = String::new();
@@ -9,8 +10,8 @@ fn main() {
         .read_to_string(&mut input)
         .expect("failed to read stdin");
 
-    let program = day2::rearrange_for_max_distance(input.trim());
+    let map = day3::parse_input(input.trim());
 
-    let result = day2::calculate_distance(&program);
+    let result = day3::count_squares(&map);
     println!("{}", result);
 }
