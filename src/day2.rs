@@ -20,9 +20,9 @@ pub fn rearrange_for_max_distance(instruction: &str) -> String {
     chars.sort_by(|left, right| {
         let left_pos = calculate_distance(&left.to_string());
         let right_pos = calculate_distance(&right.to_string());
-        left_pos.cmp(&right_pos)
+        right_pos.cmp(&left_pos)
     });
-    chars.into_iter().rev().collect()
+    chars.into_iter().collect()
 }
 
 #[cfg(test)]
