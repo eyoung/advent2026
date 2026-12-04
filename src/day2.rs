@@ -5,14 +5,9 @@ pub fn calculate_distance(instruction: &str) -> usize {
     let mut position = CYCLE.chars().cycle();
     position.next();
 
-    let mut distance = 0;
-    for instruction in instruction.chars() {
-        let result = position.position(|char|{ char == instruction });
-        if let Some(pos) = result {
-            distance += pos + 1;
-        }
-    };
-    distance
+    instruction.chars().fold(0, |acc, instruction| {
+        acc + position.position(|char|{char == instruction}).unwrap_or(0) + 1
+    })
 }
 
 pub fn rearrange_for_max_distance(instruction: &str) -> String {
